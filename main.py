@@ -16,14 +16,17 @@ ENTRY = (
     "your 'tomorrow', and they haven't forgotten a single one."
 )
 
-# The competition gates entry.txt at 1-200 characters (line + newline).
-# Enforced here so an over-long line fails loudly at build time,
+# The competition gates entry.txt at 1-200 characters (line + newline),
+# and the judge reads a single line: no newline may hide inside it.
+# Both are enforced here so a bad line fails loudly at build time,
 # not silently on the server.
 MAX_CHARS = 200
 
 
 def main() -> None:
     line = ENTRY.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
     # The gate counts the whole file: line plus its trailing newline.
     text = line + "\n"
     if not 1 <= len(text) <= MAX_CHARS:
